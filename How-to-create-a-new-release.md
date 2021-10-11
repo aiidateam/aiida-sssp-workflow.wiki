@@ -82,7 +82,7 @@ Commit and push -- your branch is now ready to be released!
 # Merging
 
 ## Merge release branch into master
-Now that the release branch is ready, merge it into master via a pull request. Commit the changes in your local `release/3.3.0` branch with the message `Release `v3.3.0`` Make sure the remote `release/3.3.0` branch is up to date by pushing the local changes, then go to Github and create a pull request to the master branch of the official repository named `Release v3.3.0`.
+Now that the release branch is ready, merge it into master via a pull request. Commit the changes in your local `release/3.3.0` branch with the message `Release v3.3.0` Make sure the remote `release/3.3.0` branch is up to date by pushing the local changes, then go to Github and create a pull request to the master branch of the official repository named `Release v3.3.0`.
 
 After the pull request has been approved, merge the PR using the "Merge pull request".
 
