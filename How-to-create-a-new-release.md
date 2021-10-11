@@ -81,17 +81,17 @@ Commit and push -- your branch is now ready to be released!
 
 # Merging
 
-## Merge release branch into master
-Now that the release branch is ready, merge it into master via a pull request. Commit the changes in your local `release/3.3.0` branch with the message `Release v3.3.0` Make sure the remote `release/3.3.0` branch is up to date by pushing the local changes, then go to Github and create a pull request to the master branch of the official repository named `Release v3.3.0`.
+## Merge release branch into main
+Now that the release branch is ready, merge it into main via a pull request. Commit the changes in your local `release/3.3.0` branch with the message `Release v3.3.0` Make sure the remote `release/3.3.0` branch is up to date by pushing the local changes, then go to Github and create a pull request to the main branch of the official repository named `Release v3.3.0`.
 
 After the pull request has been approved, merge the PR using the "Merge pull request".
 
 IMPORTANT: Do not use the "Squash and Merge" or "Rebase and Merge" options! The former will squash all the commits into one merge commit, and the latter will create new commit SHAs. For more information on these options, look here.
 
-Once this is complete, pull the changes into your local master branch, tag the final merge commit and push it to the remote:
+Once this is complete, pull the changes into your local main branch, tag the final merge commit and push it to the remote:
 
 ```
-git pull origin master
+git pull origin main
 git tag -a v3.3.0 -m 'Release `v3.3.0`'
 git push --tags
 ```
@@ -103,25 +103,25 @@ git tag -d v3.3.0
 git push origin --delete v3.3.0
 ```
 
-With the release tag created, the new release can be built and uploaded to the package repository. However, let's first merge the `master` branch back into `develop`.
+With the release tag created, the new release can be built and uploaded to the package repository. However, let's first merge the `main` branch back into `develop`.
 
-## Merge master back into develop
-Now we'll merge `master` back into `develop` to add the release and merge commits there.
+## Merge main back into develop
+Now we'll merge `main` back into `develop` to add the release and merge commits there.
 
 ### Major or Minor release
-If there are no commits in develop that are not in master, as is usually the case for major/minor releases, you can simply fast-forward your local develop branch to master:
+If there are no commits in develop that are not in main, as is usually the case for major/minor releases, you can simply fast-forward your local develop branch to main:
 
 ```
 git checkout develop
-git merge master
+git merge main
 git push origin
 ```
 
 Patch release
-For releases where you have cherry-picked commits, do not merge master directly into `develop`. Instead, create a new temporary branch from `master`, into which you merge develop and then create a pull request from this new branch back into develop.
+For releases where you have cherry-picked commits, do not merge main directly into `develop`. Instead, create a new temporary branch from `main`, into which you merge develop and then create a pull request from this new branch back into develop.
 
 ```
-git checkout master
+git checkout main
 git checkout -b merge_v3.2.2_into_develop
 git pull origin develop
 git push origin merge_v3.2.2_into_develop
