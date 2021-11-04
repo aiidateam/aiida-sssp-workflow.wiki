@@ -7,7 +7,7 @@ Creating a new release consists of the following steps:
 # Preparing the release branch
 ## Release types
 
-The [semantic versioning] is used to label the version. i.e. version labels have the form v<major>.<minor>.<patch>-<pre>
+The [semantic versioning] is used to label the version. i.e. version labels have the format `v<major>.<minor>.<patch>-<pre>`
 
 - Pre-release: `v0.1.1` to `v0.2.0-rc.1`, the pre-release is useful for demo the new feature before the ironing up and DRY codebase and workflows. Only do pre-release with update the `minor` version label, otherwise it is to much effort to maintain for every small patch release.
 - Patch release: v0.1.1 to v0.1.2, only bug fixes
@@ -23,7 +23,7 @@ For major and minor releases, we assume that all the changes in the current deve
 
 ```
 git fetch origin  # just making sure we are up to date
-git checkout origin/develop -b release/3.3.0
+git checkout origin/develop -b release/0.2.0
 ```
 
 If `develop` contains changes that cannot be included in the release, you'll need to take a different approach. One option is to follow the approach outlined below for the patch release, i.e. cherry-picking individual commits.
@@ -57,7 +57,7 @@ Go through the pull requests and update the `CHANGELOG.md` file with all signifi
 ### Major or Minor release
 Check pull requests merged into `develop`, since the release branch of the last release was branched off:
 
-1. Find out the time of the last release: `git show v3.2.1`
+1. Find out the time of the last release: `git show v0.2.0-alpha.1`
 2. Use date to filter pull requests: `is:pr merged:>2020-10-21 base:develop`
 
 If a pull request introduces or changes functionality, it should be documented. If the documentation is missing, ask the author of the pull request to provide it.
@@ -65,7 +65,7 @@ If a pull request introduces or changes functionality, it should be documented. 
 Note: This can take time, but it's a straightforward task, where you can easily ask for help from others.
 
 Patch release
-Check pull requests merged into the release branch (filter by `is:pr base:release/v3.2.2`)
+Check pull requests merged into the release branch (filter by `is:pr base:release/v0.2.0`)
 
 Update the version number
 Finally, update the source code version in the following files by hand(if they not matched the pre-commit will complain):
@@ -82,7 +82,9 @@ Commit and push -- your branch is now ready to be released!
 # Merging
 
 ## Merge release branch into main
-Now that the release branch is ready, merge it into main via a pull request. Commit the changes in your local `release/3.3.0` branch with the message `Release v3.3.0` Make sure the remote `release/3.3.0` branch is up to date by pushing the local changes, then go to Github and create a pull request to the main branch of the official repository named `Release v3.3.0`.
+Now that the release branch is ready, merge it into main via a pull request. 
+
+Commit the changes in your local `release/0.2.0` branch with the message `Release v0.2.0` Make sure the remote `release/0.2.0` branch is up to date by pushing the local changes, then go to Github and create a pull request to the main branch of the official repository named `Release v0.2.0`.
 
 After the pull request has been approved, merge the PR using the "Merge pull request".
 
@@ -92,7 +94,7 @@ Once this is complete, pull the changes into your local main branch, tag the fin
 
 ```
 git pull origin main
-git tag -a v3.3.0 -m 'Release `v3.3.0`'
+git tag -a v0.2.0 -m 'Release `v0.2.0`'
 git push --tags
 ```
 
