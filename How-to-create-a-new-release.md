@@ -34,7 +34,7 @@ If all of the changes in the current develop branch have to be included in the n
 If not, branch off the new release branch from the latest release tag.
 
 ```
-git checkout tags/v3.2.1 -b release/3.2.2
+git checkout tags/v0.1.11 -b release/0.2.0
 ```
 
 Since `develop` holds bug fixes that need to go in this patch release, we need to cherry pick the corresponding pull requests and apply them to the release branch. For each PR you want to add to the release, find the corresponding commit hash and add it to the release branch:
@@ -47,7 +47,7 @@ git cherry-pick <commit-hash>
 Once you've prepared the release branch locally, push it to Github. For our major/minor release example:
 
 ```
-git push origin release/3.3.0
+git push origin release/0.2.0
 ```
 
 ## Updating the change log
